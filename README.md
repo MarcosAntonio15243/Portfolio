@@ -98,6 +98,12 @@ Setup checklist:
 - GitHub -> Settings -> Secrets and variables -> Actions -> Variables: `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET`, used by the CI build
 - A project can have several GitHub repositories (for example Front-end and Back-end); they appear as tabs on the project page and the first one is the main repository
 
+## Project Landings
+
+A project can have its own landing page, deployed separately (for example `https://padstatus.vercel.app`) and served on this site at `/<slug>`. Fill the project's **Landing URL** in the Studio: `src/proxy.ts` reads it from Sanity (cached for a minute) and rewrites `/<slug>` and `/<slug>/*` to that deployment, so a new landing goes live without a new deploy. The project page then shows a "Landing page" link. A slug without a landing shows a "no landing yet" page with suggestions of other projects.
+
+The landing must answer its home page at its root and keep its assets under a folder named after the slug (`/<slug>/...`), so the same paths work on its own domain and through this site.
+
 ## Discoverability
 
 The site exposes metadata, share images, a sitemap, `robots.txt`, structured data (JSON-LD) and plain text files for AI assistants (`/llms.txt` and `/llms-full.txt`). Everything is generated from the Sanity content, so a new project appears in the sitemap and in the text files without code changes.
