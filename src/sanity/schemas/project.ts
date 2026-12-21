@@ -47,6 +47,14 @@ export const project = defineType({
 			description: "Optional. If empty, the GitHub Open Graph image is used.",
 		}),
 		defineField({ name: "featured", type: "boolean", initialValue: false }),
+		defineField({
+			name: "landingUrl",
+			title: "Landing URL",
+			type: "url",
+			description:
+				'Optional. Deployment of the project landing, e.g. "https://padstatus.vercel.app". It is served at /<slug> on this site.',
+			validation: (r) => r.uri({ scheme: ["https"] }),
+		}),
 		// Drag and drop order, edited from the Projects list in the Studio
 		orderRankField({ type: "project" }),
 		defineField({

@@ -9,6 +9,7 @@ const PROJECT_FIELDS = `
 	technologies[]->{ name, "color": color.hex },
 	"coverUrl": cover.asset->url,
 	featured,
+	landingUrl,
 	"updatedAt": _updatedAt,
 	repositories[]{ label, repo }
 `;

@@ -14,6 +14,7 @@ export interface ProjectDoc {
 	technologies: (TechnologyDoc | null)[] | null;
 	coverUrl: string | null;
 	featured: boolean | null;
+	landingUrl: string | null;
 	updatedAt: string;
 	repositories: RepoRef[];
 }
