@@ -209,6 +209,14 @@ export default async function ProjectDetailPage({
 							)}
 
 							<div className="flex items-center gap-3 ml-auto">
+								{project.landingUrl && (
+									<a
+										href={`/${project.slug}`}
+										className="flex items-center gap-1.5 text-sm font-roboto font-medium underline underline-offset-4 text-[var(--color-link)]"
+									>
+										<ExternalLink className="size-4" /> Landing page
+									</a>
+								)}
 								{repo?.homepage && (
 									<a
 										href={repo.homepage}
